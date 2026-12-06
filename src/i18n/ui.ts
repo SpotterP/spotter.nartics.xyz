@@ -107,6 +107,7 @@ const es = {
   "closing.text": "Tus rutinas, tus series y tu progreso, en un solo sitio.",
 
   "footer.webApp": "Web app",
+  "footer.privacy": "Privacidad",
 
   "notfound.title": "Esta página no existe",
   "notfound.text": "Puede que el enlace esté mal escrito o que la página ya no esté.",
@@ -199,6 +200,7 @@ const ca: Record<Key, string> = {
   "closing.text": "Les teves rutines, les teves sèries i el teu progrés, en un sol lloc.",
 
   "footer.webApp": "Web app",
+  "footer.privacy": "Privacitat",
 
   "notfound.title": "Aquesta pàgina no existeix",
   "notfound.text": "Potser l'enllaç està mal escrit o la pàgina ja no hi és.",
@@ -288,6 +290,7 @@ const en: Record<Key, string> = {
   "closing.text": "Your routines, your sets and your progress, in one place.",
 
   "footer.webApp": "Web app",
+  "footer.privacy": "Privacy",
 
   "notfound.title": "This page doesn't exist",
   "notfound.text": "The link may be mistyped, or the page may be gone.",
