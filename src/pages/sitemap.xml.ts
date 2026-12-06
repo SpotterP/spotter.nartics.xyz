@@ -4,12 +4,17 @@ import { languages, localePath, type Lang } from "../i18n/ui";
 // Una entrada por idioma, cada una enlazada con las otras versiones.
 export const GET: APIRoute = ({ site }) => {
   const langs = Object.keys(languages) as Lang[];
-  const url = (lang: Lang) => new URL(localePath(lang, "/"), site).href;
-  const alternates = langs
-    .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l)}"/>`)
-    .join("\n");
-  const entries = langs
-    .map((l) => `  <url>\n    <loc>${url(l)}</loc>\n${alternates}\n  </url>`)
+  // La portada y la política de privacidad
+  const paths = ["/", "/privacy/"];
+  const url = (lang: Lang, path: string) => new URL(localePath(lang, path), site).href;
+  const entries = paths
+    .flatMap((path) => {
+      const alternates = langs
+        .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, path)}"/>`)
+        .join("\n");
+
+      return langs.map((l) => `  <url>\n    <loc>${url(l, path)}</loc>\n${alternates}\n  </url>`);
+    })
     .join("\n");
 
   return new Response(
