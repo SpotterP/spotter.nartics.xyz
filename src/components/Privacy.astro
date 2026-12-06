@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { privacy } from "../i18n/privacy";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = privacy[lang];
+---
+
+<Layout lang={lang} title={text.title} description={text.description} path="/privacy/">
+  <section class="section legal">
+    <div class="container">
+      <h1 class="display-lg">{text.title}</h1>
+      <p class="muted body-sm">{text.updated}</p>
+      <p class="legal__intro">{text.intro}</p>
+
+      {text.sections.map((section) => (
+        <div class="legal__block">
+          <h2>{section.title}</h2>
+          {section.paragraphs?.map((p) => <p>{p}</p>)}
+          {section.items && (
+            <ul>
+              {section.items.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

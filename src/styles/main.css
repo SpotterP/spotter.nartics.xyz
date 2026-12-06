@@ -457,3 +457,38 @@
 .notfound[hidden] {
   display: none;
 }
+
+/* Páginas de texto, como la política de privacidad */
+.legal .container {
+  max-width: 48rem;
+}
+
+.legal__intro {
+  margin-top: var(--space-6);
+  font-size: 1.125rem;
+}
+
+.legal__block {
+  margin-top: var(--space-8);
+}
+
+.legal__block h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.legal__block p + p,
+.legal__block ul + p,
+.legal__block p + ul {
+  margin-top: var(--space-3);
+}
+
+.legal__block ul {
+  padding-left: var(--space-6);
+  list-style: disc;
+}
+
+.legal__block li + li {
+  margin-top: var(--space-2);
+}
